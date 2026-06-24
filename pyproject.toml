@@ -8,6 +8,8 @@ dependencies = [
     "django>=6.0.6", # main web framework of the project
     "django-environ>=0.13.0", # .env file support
     "psycopg[binary]>=3.3.4", # PostgreSQL database connections
+    "djangorestframework>=3.16.0", # main REST API framework
+    "djangorestframework-simplejwt>=5.5.1", # JWT authentication
 ]
 
 [dependency-groups]
