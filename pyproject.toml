@@ -1,0 +1,39 @@
+[project]
+name = "url-shortener"
+version = "0.1.0"
+description = "Test task for a vacancy Python Developer in TechOps Shift Team at Zone3000"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.0.6",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.4", # linter and formatter
+]
+
+[tool.ruff]
+# Exclude a variety of commonly ignored directories.
+exclude = [
+    ".direnv",
+    ".git",
+    ".ruff_cache",
+    "migrations",
+]
+line-length = 120
+indent-width = 4
+target-version = "py313"
+
+[tool.ruff.lint]
+fixable = [
+    "ALL",
+]
+unfixable = []
+extend-select = ["I"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
