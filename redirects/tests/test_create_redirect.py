@@ -13,10 +13,10 @@ class RedirectRuleCreateViewTest(APITestCase):
     @classmethod
     def setUpTestData(cls):
         cls.user = G(User)
+        cls.url = reverse('redirect-rule-list')
 
     def setUp(self):
         self.client.force_authenticate(user=self.user)
-        self.url = reverse('redirect-rule-list')
 
     def test_create_redirect_rule(self):
         data = {'redirect_url': 'https://google.com', 'is_private': False}

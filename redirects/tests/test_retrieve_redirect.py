@@ -13,12 +13,11 @@ class RedirectRuleRetrieveViewTest(APITestCase):
     @classmethod
     def setUpTestData(cls):
         cls.user = G(User)
-        cls.other_user = G(User)
+        cls.rule = G(RedirectRule, owner=cls.user)
+        cls.url = reverse('redirect-rule-detail', kwargs={'pk': cls.rule.pk})
 
     def setUp(self):
         self.client.force_authenticate(user=self.user)
-        self.rule = G(RedirectRule, owner=self.user)
-        self.url = reverse('redirect-rule-detail', kwargs={'pk': self.rule.pk})
 
     def test_get_own_rule(self):
         response = self.client.get(self.url)
@@ -27,7 +26,7 @@ class RedirectRuleRetrieveViewTest(APITestCase):
         self.assertEqual(response.data['id'], str(self.rule.id))
 
     def test_get_other_user_rule(self):
-        other_rule = G(RedirectRule, owner=self.other_user)
+        other_rule = G(RedirectRule, owner=G(User))
         url = reverse('redirect-rule-detail', kwargs={'pk': other_rule.pk})
 
         response = self.client.get(url)

@@ -13,7 +13,6 @@ class RedirectRuleListViewTest(APITestCase):
     @classmethod
     def setUpTestData(cls):
         cls.user = G(User)
-        cls.other_user = G(User)
         cls.url = reverse('redirect-rule-list')
 
     def setUp(self):
@@ -22,7 +21,7 @@ class RedirectRuleListViewTest(APITestCase):
     def test_list_returns_only_own_rules(self):
         G(RedirectRule, owner=self.user)
         G(RedirectRule, owner=self.user)
-        G(RedirectRule, owner=self.other_user)
+        G(RedirectRule, owner=G(User))
 
         response = self.client.get(self.url)
 

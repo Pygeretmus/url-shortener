@@ -1,3 +1,4 @@
+from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
@@ -45,3 +46,19 @@ class RedirectRuleDetailView(APIView):
         rule = self.get_object(pk, request.user)
         rule.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PublicRedirectView(APIView):
+    permission_classes = []
+
+    def get(self, request, redirect_identifier):
+        rule = get_object_or_404(RedirectRule, redirect_identifier=redirect_identifier, is_private=False)
+        return HttpResponseRedirect(rule.redirect_url)
+
+
+class PrivateRedirectView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, redirect_identifier):
+        rule = get_object_or_404(RedirectRule, redirect_identifier=redirect_identifier, is_private=True)
+        return HttpResponseRedirect(rule.redirect_url)
