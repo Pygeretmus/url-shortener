@@ -26,6 +26,15 @@ wheels = [
 ]
 
 [[package]]
+name = "django-dynamic-fixture"
+version = "4.0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/47/62/d7ca06aece37b7c651b7ffe1aff15e89dfc18653e266af203c5ae9d5212b/django-dynamic-fixture-4.0.1.tar.gz", hash = "sha256:2a2197578b7702db8f5eed9ad704f6be33bac8bf0111c7c92f6063c2a4d02933", size = 44278, upload-time = "2023-09-15T22:37:50.084Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5f/ca/f77782903f93a4ba42204dce89682c5de734d88002cefa6071f805697620/django_dynamic_fixture-4.0.1-py3-none-any.whl", hash = "sha256:d0611b6dc594fb1bccad1fd94dade89cc8deca12385bc2763baded3e48322547", size = 58712, upload-time = "2023-09-15T22:37:47.956Z" },
+]
+
+[[package]]
 name = "django-environ"
 version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -74,6 +83,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "django-dynamic-fixture" },
     { name = "ruff" },
 ]
 prod = [
@@ -90,7 +100,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "ruff", specifier = ">=0.12.4" }]
+dev = [
+    { name = "django-dynamic-fixture", specifier = ">=4.0.1" },
+    { name = "ruff", specifier = ">=0.12.4" },
+]
 prod = [{ name = "gunicorn", specifier = ">=23.0.0" }]
 
 [[package]]

@@ -49,7 +49,7 @@ DJANGO_APPS = [
 
 THIRD_PARTY_APPS = ['rest_framework', 'rest_framework_simplejwt']
 
-PROJECT_APPS = ['users']
+PROJECT_APPS = ['users', 'redirects']
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + PROJECT_APPS
 

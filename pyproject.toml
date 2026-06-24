@@ -15,6 +15,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "ruff>=0.12.4", # linter and formatter
+     "django-dynamic-fixture>=4.0.1", # for fixture generation in tests
 ]
 prod = [
     "gunicorn>=23.0.0", # web server to serve Django applications
