@@ -21,6 +21,23 @@ $ curl -I http://localhost:8000/redirect/private/<str:redirect_identifier> \
 HTTP/1.1 302 Found
 ```
 
+# Getting started
+
+1. Copy the example env file and fill in the values:
+
+```bash
+cp .env.example .env
+```
+
+2. Start the project:
+
+```bash
+docker compose up --build
+```
+
+3. Open the admin panel at http://127.0.0.1/admin/ and log in using the credentials from your `.env` file.
+   > The database migrations, static files collection, and superuser creation run automatically on startup.
+
 # Application requirements
 
 ### Tech requirements

@@ -5,12 +5,17 @@ description = "Test task for a vacancy Python Developer in TechOps Shift Team at
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "django>=6.0.6",
+    "django>=6.0.6", # main web framework of the project
+    "django-environ>=0.13.0", # .env file support
+    "psycopg[binary]>=3.3.4", # PostgreSQL database connections
 ]
 
 [dependency-groups]
 dev = [
     "ruff>=0.12.4", # linter and formatter
+]
+prod = [
+    "gunicorn>=23.0.0", # web server to serve Django applications
 ]
 
 [tool.ruff]
